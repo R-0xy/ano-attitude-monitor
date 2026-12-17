@@ -1,0 +1,10 @@
+.DS_Store
+._*
+/build/
+/dist/
+.cache/
+.build.*
+.test.*
+__pycache__/
+*.pyc
+*.blend1
