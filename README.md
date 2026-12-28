@@ -1,5 +1,12 @@
 # ANO Attitude Monitor · 原生跨平台四轴姿态与波形上位机（macOS / Windows）
 
+<p align="center">
+  <a href="https://github.com/R-0xy/ano-attitude-monitor/releases/latest"><img src="https://img.shields.io/github/v/release/R-0xy/ano-attitude-monitor?label=Download%20Release&style=for-the-badge&color=2ea44f" alt="Latest Release"></a>
+  <img src="https://img.shields.io/badge/macOS-13%2B%20Swift%2FMetal-18191e?style=for-the-badge" alt="macOS 13+">
+  <img src="https://img.shields.io/badge/Windows-10%2F11%20x64%20C%2B%2B17-0078d4?style=for-the-badge" alt="Windows x64">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"></a>
+</p>
+
 Connect a USB serial adapter to inspect attitude, compare signals and trace individual ANO frames. Run the offline demo to explore the dashboard without a device. Both native apps use the same Blender quadcopter.
 
 连接 USB 串口即可查看四轴姿态、对比多路波形并追踪原始报文。没有设备时可先用离线演示。两端共用同一套 Blender 四轴模型，界面为中文。
@@ -57,7 +64,7 @@ Apple Silicon 上已验证构建、临时签名、自动化测试和界面截图
 
 ## Downloads & Build · 下载与编译
 
-After publication, use [Releases](https://github.com/R-0xy/ano-attitude-monitor/releases) or build from source. 发布后可下载对应平台的 ZIP。先在下载目录校验，再解压。macOS 应用为临时签名，Windows 程序未签名。两端均可先点“模拟演示”。
+Download prebuilt macOS (`arm64`) and Windows (`x64`) archives from [Latest Release](https://github.com/R-0xy/ano-attitude-monitor/releases/latest) or build from source. 可在 [Releases](https://github.com/R-0xy/ano-attitude-monitor/releases/latest) 直接下载对应平台 ZIP 并按 `SHA256SUMS.txt` 校验后解压。macOS 应用为临时签名，Windows 程序未签名，两端均可先点“模拟演示”。
 
 ```sh
 git clone https://github.com/R-0xy/ano-attitude-monitor.git
