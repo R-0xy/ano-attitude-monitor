@@ -1,4 +1,4 @@
-# ANO Attitude Monitor · 原生跨平台四轴姿态与波形上位机（macOS / Windows）
+# ANO Attitude Monitor · 原生跨平台类匿名四轴 3D 姿态与 20 通道波形上位机
 
 <p align="center">
   <a href="https://github.com/R-0xy/ano-attitude-monitor/releases/latest"><img src="https://img.shields.io/github/v/release/R-0xy/ano-attitude-monitor?label=Download%20Release&style=for-the-badge&color=2ea44f" alt="Latest Release"></a>
@@ -7,22 +7,45 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=for-the-badge" alt="MIT License"></a>
 </p>
 
-Connect a USB serial adapter to inspect attitude, compare signals and trace individual ANO frames. Run the offline demo to explore the dashboard without a device. Both native apps use the same Blender quadcopter.
+Inspect ANO V2.6 and V4 serial telemetry in a native macOS or Windows app. Rotate the 3D quadcopter, compare 20 waveform channels and inspect individual frames. Both apps have a Chinese interface.
 
-连接 USB 串口即可查看四轴姿态、对比多路波形并追踪原始报文。没有设备时可先用离线演示。两端共用同一套 Blender 四轴模型，界面为中文。
+在 macOS 或 Windows 原生客户端读取 ANO V2.6 / V4 串口遥测，旋转查看四轴 3D 姿态，对比 20 路波形并逐帧检查报文。两端均为中文界面。
+
+| Download · 下载 v1.0.0 | After extraction · 解压后打开 |
+| --- | --- |
+| [macOS 13+ · Apple Silicon (arm64) ZIP](https://github.com/R-0xy/ano-attitude-monitor/releases/download/v1.0.0/ANO-Mac-v1.0.0-macos-arm64.zip) | `ANO-Mac.app` |
+| [Windows 10/11 · x64 ZIP](https://github.com/R-0xy/ano-attitude-monitor/releases/download/v1.0.0/ANO-Win-v1.0.0-windows-x64.zip) | `ANO-Win.exe` |
+
+[SHA256SUMS.txt](https://github.com/R-0xy/ano-attitude-monitor/releases/download/v1.0.0/SHA256SUMS.txt) · [Latest release & setup · 最新版本与安装说明](https://github.com/R-0xy/ano-attitude-monitor/releases/latest)
+
+**No hardware required · 无需硬件** — Select **模拟演示** to try the dashboard offline. Choose **结束演示** before connecting to a serial port. 点击「模拟演示」即可离线体验，连接串口前请先点「结束演示」。
+
+## Preview · 界面预览
+
+![V4 telemetry · 含电机遥测的状态页](docs/screenshot-status.png)
+
+The four macOS captures use synthetic data sent through a pseudo-terminal (PTY). The status page above shows V4 telemetry. The V2.6 example below receives attitude only.
+
+四张 macOS 截图均由独立的 C 编码器通过伪终端（PTY）发送模拟数据获取。上图显示 V4 遥测，下方 V2.6 示例只接收姿态帧。未使用实体飞控。
+
+<details>
+<summary>Attitude, waveforms and frame inspector · 姿态、波形与高级收码截图</summary>
+
+![V2.6 attitude only · 仅姿态帧](docs/screenshot-frame.png)
+
+![Waveforms · 20 通道示波器](docs/screenshot-waveform.png)
+
+![Frame inspector · 高级收码与最近 128 字节](docs/screenshot-inspector.png)
+
+</details>
+
+### Shared Blender model · 双端共用四轴模型
+
+Both views are Cycles renders. 两图均为 Cycles 渲染图。
 
 | Frame only · 裸机架 | With motor telemetry · 动力模式 |
 | --- | --- |
 | ![Carbon frame without motors](docs/quad-blender-frame.png) | ![Complete airframe with three-blade rotors](docs/quad-blender-full.png) |
-
-The studio views above are Cycles renders. Below, the macOS app reads synthetic test data through a real pseudo-terminal (PTY). The first run sends attitude only. The second adds IMU, RC, PWM, voltage and user channels. These captures show the serial receive path with a software sender.
-
-上方两图为 Cycles 棚拍渲染。下方四图来自 macOS 原生窗口，独立 C 编码器通过 PTY 发送预设数据。第一轮只发姿态，第二轮加入惯性传感器、遥控、电机、电压和自定义通道。截图未使用实体飞控。
-
-![V2.6 attitude only · 仅姿态帧](docs/screenshot-frame.png)
-![V4 telemetry · 含电机遥测的状态页](docs/screenshot-status.png)
-![Waveforms · 20 通道示波器](docs/screenshot-waveform.png)
-![Frame inspector · 高级收码与最近 128 字节](docs/screenshot-inspector.png)
 
 ## Origin, Attribution & Disclaimer · 出处、独立重写与免责声明
 
@@ -64,7 +87,9 @@ Apple Silicon 上已验证构建、临时签名、自动化测试和界面截图
 
 ## Downloads & Build · 下载与编译
 
-Download prebuilt macOS (`arm64`) and Windows (`x64`) archives from [Latest Release](https://github.com/R-0xy/ano-attitude-monitor/releases/latest) or build from source. 可在 [Releases](https://github.com/R-0xy/ano-attitude-monitor/releases/latest) 直接下载对应平台 ZIP 并按 `SHA256SUMS.txt` 校验后解压。macOS 应用为临时签名，Windows 程序未签名，两端均可先点“模拟演示”。
+[Download and verify the prebuilt ZIP · 下载与校验](https://github.com/R-0xy/ano-attitude-monitor/releases/tag/v1.0.0) · [Latest Release · 最新版本](https://github.com/R-0xy/ano-attitude-monitor/releases/latest)
+
+### Build from source · 从源码编译
 
 ```sh
 git clone https://github.com/R-0xy/ano-attitude-monitor.git
